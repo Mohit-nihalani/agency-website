@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Apex Consulting Group | Transforming Businesses Into Market Leaders</title>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "on-secondary": "#313030",
+                        "surface-container": "#1e2020",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#37393a",
+                        "outline": "#99907c",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-fixed-dim": "#c9c6c5",
+                        "surface-tint": "#e9c349",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#333535",
+                        "tertiary": "#cfcece",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed-variant": "#474646",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "on-tertiary": "#2f3131",
+                        "outline-variant": "#4d4635",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed": "#ffe088",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-container-low": "#1a1c1c",
+                        "secondary": "#c9c6c5",
+                        "on-surface": "#e2e2e2",
+                        "primary": "#f2ca50",
+                        "background": "#121414",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-primary-fixed": "#241a00",
+                        "tertiary-fixed": "#e3e2e2",
+                        "tertiary-container": "#b3b3b3",
+                        "primary-container": "#d4af37",
+                        "surface": "#121414",
+                        "on-surface-variant": "#d0c5af",
+                        "on-tertiary-container": "#444545",
+                        "surface-container-highest": "#333535",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#bab8b7",
+                        "on-primary-container": "#554300",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e2",
+                        "secondary-container": "#4a4949",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#574500",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-dim": "#121414",
+                        "error": "#ffb4ab"
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                },
+                "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "24px",
+                        "unit": "8px",
+                        "gutter": "32px",
+                        "margin-desktop": "80px"
+                },
+                "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "headline-display": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                },
+                "fontSize": {
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-display": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                }
+              },
+            },
+          }
+        </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-bloom {
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.05);
+        }
+        .gold-bloom:hover {
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+        }
+        .gold-border {
+            border: 1px solid #D4AF37;
+        }
+        .gold-divider {
+            height: 0.5px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        .signature-accent {
+            border-left: 2px solid #D4AF37;
+            padding-left: 1.5rem;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal.active, .hover-scale, .pulse-gold, .glass-shimmer::after {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+
+        .hover-scale {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+
+        .pulse-gold {
+            animation: pulse-gold-effect 3s infinite ease-in-out;
+        }
+        @keyframes pulse-gold-effect {
+            0% { box-shadow: 0 0 0 0 rgba(242, 202, 80, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(242, 202, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(242, 202, 80, 0); }
+        }
+
+        .glass-shimmer::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(255, 255, 255, 0) 60%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+        .glass-shimmer:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            color: #f2ca50;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar -->
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30">
+<nav class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter">
+                Apex Consulting Group
+            </div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="font-label-md text-label-md tracking-widest uppercase text-on-surface dark:text-on-surface hover:text-primary transition-colors duration-300" href="#services">Services</a>
+<a class="font-label-md text-label-md tracking-widest uppercase text-on-surface dark:text-on-surface hover:text-primary transition-colors duration-300" href="#about">About</a>
+<a class="font-label-md text-label-md tracking-widest uppercase text-on-surface dark:text-on-surface hover:text-primary transition-colors duration-300" href="#why-us">Experience</a>
+<a class="font-label-md text-label-md tracking-widest uppercase text-on-surface dark:text-on-surface hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md uppercase px-8 py-3 transition-all duration-300 hover:brightness-110 active:scale-95 pulse-gold">
+                Consultation
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Executive board room at twilight with city views" class="w-full h-full object-cover opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtBSIWKmWb-KYnNqRldTs2F110c5mbyb0KyXt4ssPx5ZQhnFOkodxg7dkf3FqEwOM27WevhcH0A6EVeYEwVQAbqCw1vtEKT93xLoUCGWSVWea-uM4fsSlC3kXH6KY33f2Nfkzuedpg-pDFYIVm8vivSQ6q0Fqi6m_vPsRFqqnLRkIykwfUVPihA6liMdIMDanz3O_wIpyYxs40tkomx3J0ZbK-B3Yz0hdDu1NBqM70dWMWhlKEXH9Zh3jJ6o7Y4D2cNKWEji94X0I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-3xl reveal">
+<span class="font-label-md text-label-md uppercase tracking-[0.3em] text-primary mb-6 block reveal">Elite Strategy &amp; Global Growth</span>
+<h1 class="font-headline-display text-headline-display text-white mb-8 reveal">
+                        Transforming Businesses Into <span class="text-primary italic">Market Leaders</span>.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-xl reveal">
+                        Apex provides bespoke consulting solutions for the modern executive. We align data-driven precision with visionary leadership to scale your enterprise.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-6 reveal">
+<button class="bg-primary px-10 py-5 text-on-primary font-label-md text-label-md uppercase tracking-widest transition-all hover:brightness-110 pulse-gold">
+                            Book Free Consultation
+                        </button>
+<button class="border border-primary text-primary px-10 py-5 font-label-md text-label-md uppercase tracking-widest transition-all hover:bg-primary/10">
+                            View Services
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<div class="gold-divider w-full"></div>
+<!-- Services Section (Bento Grid Inspired) -->
+<section class="py-24 bg-surface-container-lowest overflow-hidden" id="services">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="signature-accent reveal">
+<h2 class="font-headline-lg text-headline-lg text-white">Our Strategic Verticals</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md reveal">
+                        Tailored expertise across five core disciplines designed to insulate and grow high-net-worth enterprises in volatile markets.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+<!-- Strategy Consulting -->
+<div class="md:col-span-3 glass-card gold-border p-10 gold-bloom group transition-all duration-500 reveal hover-scale">
+<span class="material-symbols-outlined text-4xl mb-6">architecture</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Strategy Consulting</h3>
+<p class="text-on-surface-variant mb-8">Structural realignment and competitive positioning for Fortune 500 contenders.</p>
+<div class="w-12 h-0.5 bg-primary group-hover:w-full transition-all duration-700"></div>
+</div>
+<!-- Business Growth -->
+<div class="md:col-span-3 glass-card gold-border p-10 gold-bloom group transition-all duration-500 reveal hover-scale">
+<span class="material-symbols-outlined text-4xl mb-6">trending_up</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Business Growth</h3>
+<p class="text-on-surface-variant mb-8">Aggressive scaling strategies backed by proprietary market intelligence.</p>
+<div class="w-12 h-0.5 bg-primary group-hover:w-full transition-all duration-700"></div>
+</div>
+<!-- Financial Planning -->
+<div class="md:col-span-2 glass-card gold-border p-10 gold-bloom group transition-all duration-500 reveal hover-scale">
+<span class="material-symbols-outlined text-4xl mb-6">account_balance</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Financial Planning</h3>
+<p class="text-on-surface-variant">Wealth preservation and corporate liquidity optimization.</p>
+</div>
+<!-- Brand Positioning -->
+<div class="md:col-span-2 glass-card gold-border p-10 gold-bloom group transition-all duration-500 reveal hover-scale">
+<span class="material-symbols-outlined text-4xl mb-6">verified</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Brand Positioning</h3>
+<p class="text-on-surface-variant">Elevating market perception to command premium industry authority.</p>
+</div>
+<!-- Digital Transformation -->
+<div class="md:col-span-2 glass-card gold-border p-10 gold-bloom group transition-all duration-500 reveal hover-scale">
+<span class="material-symbols-outlined text-4xl mb-6">precision_manufacturing</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Digital Systems</h3>
+<p class="text-on-surface-variant">Integrating next-gen AI and infrastructure into legacy frameworks.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-32 relative overflow-hidden" id="about">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="reveal">
+<span class="font-label-md text-label-md uppercase tracking-[0.3em] text-primary mb-6 block">Our Legacy</span>
+<h2 class="font-headline-lg text-headline-lg text-white mb-8">Decades of Executive Excellence.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                        Apex Consulting Group was founded on the principle of absolute discretion and unmatched technical prowess. We don't just advise; we architect the future of your organization through meticulous analysis and bold action.
+                    </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-12 pt-8 border-t border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary mb-1" data-count="100" id="counter1">0</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">Elite Clients</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary mb-1" data-count="10" id="counter2">0</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">Years Exp.</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary mb-1" data-count="250" id="counter3">0</span>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">Avg. Growth</span>
+</div>
+</div>
+</div>
+<div class="relative reveal">
+<div class="absolute -top-10 -left-10 w-40 h-40 border-t-2 border-l-2 border-primary opacity-30"></div>
+<div class="glass-card p-4 gold-border rotate-2 hover:rotate-0 transition-transform duration-700">
+<img alt="Sophisticated abstract gold and black dynamic fluid patterns representing corporate flow" class="w-full grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtATPJT5TN69fo-3wqX5y4KgOcfa4-G_ULIRryR-Xws_OZZHvNrDlvNnazcUFL3tDsp0xVwMZlWgpIZmxi0JaNuxjUiMo0JsR1XxP9eSUo6SRrsUlGPrPTXP1Z0ohRYS9HM-93myZouK6zC67lhA9eAvfUSYAe4H4Apf8e3fU4_phi59cMmweg8bUUz3fCWW5pQKufNI0u63Whs0TFjWRglNoLnSLmCrZqE_yaHFZBqTM3N55qu7BACU72n3rYVMm9dsiETZRqRvs"/>
+</div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 border-b-2 border-r-2 border-primary opacity-30"></div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-24 bg-surface-container-low" id="why-us">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center mb-16 reveal">
+<h2 class="font-headline-lg text-headline-lg text-white mb-6">The Apex Advantage</h2>
+<div class="gold-divider w-24 mx-auto mb-8"></div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="text-center p-8 reveal">
+<div class="w-16 h-16 glass-card gold-border flex items-center justify-center mx-auto mb-6 transform rotate-45 hover:rotate-0 transition-transform group">
+<span class="material-symbols-outlined text-3xl -rotate-45 group-hover:rotate-0 transition-transform">analytics</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase text-white mb-4">Data-Driven</h4>
+<p class="text-body-md text-on-surface-variant">Precise analytics form the bedrock of every decision.</p>
+</div>
+<div class="text-center p-8 reveal">
+<div class="w-16 h-16 glass-card gold-border flex items-center justify-center mx-auto mb-6 transform rotate-45 hover:rotate-0 transition-transform group">
+<span class="material-symbols-outlined text-3xl -rotate-45 group-hover:rotate-0 transition-transform">workspace_premium</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase text-white mb-4">Expert Advisors</h4>
+<p class="text-body-md text-on-surface-variant">Direct access to industry titans and veteran strategists.</p>
+</div>
+<div class="text-center p-8 reveal">
+<div class="w-16 h-16 glass-card gold-border flex items-center justify-center mx-auto mb-6 transform rotate-45 hover:rotate-0 transition-transform group">
+<span class="material-symbols-outlined text-3xl -rotate-45 group-hover:rotate-0 transition-transform">auto_fix_high</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase text-white mb-4">Tailored Solutions</h4>
+<p class="text-body-md text-on-surface-variant">Bespoke frameworks crafted for unique challenges.</p>
+</div>
+<div class="text-center p-8 reveal">
+<div class="w-16 h-16 glass-card gold-border flex items-center justify-center mx-auto mb-6 transform rotate-45 hover:rotate-0 transition-transform group">
+<span class="material-symbols-outlined text-3xl -rotate-45 group-hover:rotate-0 transition-transform">handshake</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase text-white mb-4">Long-term Partners</h4>
+<p class="text-body-md text-on-surface-variant">Commitment to your growth far beyond the contract.</p>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-32 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-20 reveal">
+<span class="font-label-md text-label-md uppercase tracking-[0.3em] text-primary mb-4 block">Endorsements</span>
+<h2 class="font-headline-lg text-headline-lg text-white">Trusted by the Boardroom</h2>
+</div>
+<div class="relative reveal" id="testimonial-slider">
+<div class="flex transition-transform duration-700 ease-out" id="slider-track">
+<!-- Slide 1 -->
+<div class="min-w-full px-4">
+<div class="glass-card gold-border p-12 max-w-3xl mx-auto text-center relative glass-shimmer">
+<span class="material-symbols-outlined text-6xl text-primary/20 absolute top-10 left-10">format_quote</span>
+<div class="flex justify-center mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-headline-md text-headline-md italic text-on-surface mb-8">
+                                    "Apex redefined our entire global distribution model. Within 18 months, our market share in the APAC region tripled. Their insight is surgical."
+                                </p>
+<div class="font-label-md text-label-md uppercase tracking-widest text-primary">Marcus Thorne</div>
+<div class="text-xs text-on-surface-variant mt-1">CEO, Meridian Logistics</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-12 gap-4">
+<button class="w-12 h-12 glass-card gold-border flex items-center justify-center hover:bg-primary/10 transition-all" id="prev-btn">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 glass-card gold-border flex items-center justify-center hover:bg-primary/10 transition-all" id="next-btn">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Consultation Form -->
+<section class="py-24 bg-surface-container-lowest" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-20">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg text-white mb-8">Initiate the <span class="text-primary">Engagement</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                        For elite enterprises seeking transformative results, we offer a private initial briefing. Secure your session today.
+                    </p>
+<div class="space-y-8">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+<div>
+<h5 class="font-label-md text-label-md uppercase text-white">Global Headquarters</h5>
+<p class="text-on-surface-variant">One Madison Ave, New York, NY</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary text-3xl">mail</span>
+<div>
+<h5 class="font-label-md text-label-md uppercase text-white">Executive Liaison</h5>
+<p class="text-on-surface-variant">private@apex-consulting.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card gold-border p-12 gold-bloom reveal glass-shimmer">
+<form class="space-y-8">
+<div class="relative group">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary placeholder:text-on-surface-variant/50 text-white transition-all" placeholder="Full Name" type="text"/>
+</div>
+<div class="relative group">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary placeholder:text-on-surface-variant/50 text-white transition-all" placeholder="Corporate Email" type="email"/>
+</div>
+<div class="relative group">
+<select class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary text-on-surface-variant transition-all appearance-none">
+<option class="bg-surface-container">Business Strategy</option>
+<option class="bg-surface-container">Financial Optimization</option>
+<option class="bg-surface-container">Digital Transformation</option>
+<option class="bg-surface-container">Brand Positioning</option>
+</select>
+</div>
+<div class="relative group">
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant py-4 px-0 focus:ring-0 focus:border-primary placeholder:text-on-surface-variant/50 text-white transition-all resize-none" placeholder="Brief Inquiry Message" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-5 font-label-md text-label-md uppercase tracking-[0.2em] hover:brightness-110 active:scale-95 transition-all pulse-gold" type="submit">
+                            Submit Inquiry
+                        </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background dark:bg-background border-t border-outline-variant/50 reveal">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-gutter max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary mb-6 md:mb-0">
+                Apex Consulting Group
+            </div>
+<div class="flex flex-wrap justify-center gap-8 mb-8 md:mb-0">
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Executive Briefings</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Global Offices</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant/60">
+                © 2024 Apex Consulting Group. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Reveal Animations on Scroll
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Check if it's the stats section to trigger counters
+                    if (entry.target.querySelector('[id^="counter"]')) {
+                        startCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Animated Counters
+        function startCounters() {
+            const counters = [
+                { id: "counter1", end: 100, suffix: "+" },
+                { id: "counter2", end: 10, suffix: "+" },
+                { id: "counter3", end: 250, suffix: "%" }
+            ];
+
+            counters.forEach(counter => {
+                animateValue(counter.id, 0, counter.end, 2000, counter.suffix);
+            });
+        }
+
+        function animateValue(id, start, end, duration, suffix) {
+            const obj = document.getElementById(id);
+            if (!obj || obj.dataset.animated) return;
+            obj.dataset.animated = "true";
+            
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Ease out cubic
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                obj.innerText = Math.floor(easedProgress * (end - start) + start) + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Testimonial Slider logic (simplified)
+        const track = document.getElementById('slider-track');
+        let index = 0;
+        const totalSlides = 1; // Match current HTML structure
+
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                index = (index + 1) % totalSlides; 
+                track.style.transform = `translateX(-${index * 100}%)`;
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                index = (index - 1 + totalSlides) % totalSlides;
+                track.style.transform = `translateX(-${index * 100}%)`;
+            });
+        }
+
+        // Check for initial scroll positions to activate top elements
+        window.addEventListener('DOMContentLoaded', () => {
+            const topReveals = document.querySelectorAll('.reveal');
+            topReveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body></html>
